@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In | CodeSynx</title>
+<link rel="stylesheet" href="global.css">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<a href="#auth-main" class="skip-link">Skip to main content</a>
+
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="spotlight" aria-hidden="true"></div>
+
+<header>
+<nav class="navbar" aria-label="Main navigation">
+    <div class="logo">
+        <a href="index.html">CodeSynx</a>
+    </div>
+    <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+        <a href="login.html" class="nav-login" aria-current="page">Login</a>
+        <a href="signup.html" class="nav-signup btn-primary">Sign Up</a>
+    </div>
+</nav>
+</header>
+
+<main id="auth-main" class="auth-container">
+    <div class="auth-card glass-card">
+        <a href="index.html" class="back" aria-label="Back to home">←</a>
+        <h1>Welcome back</h1>
+        <p>Sign in to your CodeSynx account.</p>
+
+        <form id="loginForm" method="post" novalidate>
+            <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input type="email" id="login-email" name="email" autocomplete="email" required placeholder="you@example.com">
+                <span class="field-error" id="login-email-error" role="alert"></span>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" name="password" autocomplete="current-password" required placeholder="••••••••">
+                <span class="field-error" id="login-password-error" role="alert"></span>
+            </div>
+            <div class="form-row">
+                <label>
+                    <input type="checkbox" name="remember">
+                    Remember me
+                </label>
+                <a href="contact.html?subject=password-reset">Forgot Password?</a>
+            </div>
+            <button type="submit" class="btn-primary">Sign In</button>
+        </form>
+
+        <p class="bottom-text">
+            Don't have an account?
+            <a href="signup.html">Create one</a>
+        </p>
+    </div>
+</main>
+
+<script src="shared.js"></script>
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  var email = document.getElementById("login-email");
+  var pass = document.getElementById("login-password");
+  var valid = true;
+  document.getElementById("login-email-error").textContent = "";
+  document.getElementById("login-password-error").textContent = "";
+  email.classList.remove("is-invalid");
+  pass.classList.remove("is-invalid");
+  if (!email.value.trim()) {
+    document.getElementById("login-email-error").textContent = "Email is required.";
+    email.classList.add("is-invalid");
+    valid = false;
+  }
+  if (!pass.value) {
+    document.getElementById("login-password-error").textContent = "Password is required.";
+    pass.classList.add("is-invalid");
+    valid = false;
+  }
+  if (valid) {
+    showToast("Signed in successfully!");
+    setTimeout(function() { window.location.href = "index.html"; }, 1200);
+  }
+});
+</script>
+</body>
+</html>
